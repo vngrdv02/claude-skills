@@ -24,6 +24,12 @@ if clone coreyhaines31/marketingskills "$tmp/mkt"; then
     d=$(dirname "$f"); n=$(basename "$d"); [ -d "$S/$n" ] || cp -rL "$d" "$S/$n"; done
 fi
 
+# --- superpowers (obra/superpowers): dev workflow skills; drop the plugin prefix in their cross-references ---
+if clone obra/superpowers "$tmp/sp"; then
+  for d in "$tmp"/sp/skills/*/; do n=$(basename "$d"); [ -d "$S/$n" ] && continue
+    cp -r "$d" "$S/$n"; grep -rlZ 'superpowers:' "$S/$n" | xargs -0 -r sed -i 's/superpowers:\([a-z-]\)/\1/g'; done
+fi
+
 # --- AutoClip (own venv: it pins an older yt-dlp) + skill ---
 if clone zhouxiaoka/autoclip "$tmp/ac"; then
   [ -d "$S/autoclip" ] || cp -r "$tmp/ac/skills/autoclip" "$S/autoclip"
