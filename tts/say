@@ -1,0 +1,11 @@
+#!/bin/bash
+# [VOICE=irina-piper|denis|dmitri|ruslan|<RHVoice: aleksandr-hq pavel ...>] [ACCENT=0] say "текст"|- [out.wav]
+T=@T@; OUT="${2:-/home/user/speech.wav}"; V="${VOICE:-irina-piper}"; PY=$T/venv/bin/python
+if [ "$1" = "-" ] || [ -z "$1" ]; then TEXT=$(cat); else TEXT="$1"; fi
+case "$V" in irina-piper) M=$T/voices/ru-irinia-medium.onnx;; denis|dmitri|ruslan) M=$T/voices/ru_RU-$V-medium.onnx;; esac
+if [ -n "$M" ]; then
+  if [ "${ACCENT:-1}" = 1 ]; then TEXT=$(printf '%s' "$TEXT" | $PY $T/accent.py 2>/dev/null)
+  else TEXT=$(printf '%s' "$TEXT" | sed -E 's/\+([[:alpha:]])/\1\xcc\x81/g'); fi
+  printf '%s\n' "$TEXT" | $PY -m piper -m "$M" -f "$OUT" 2>/dev/null
+else [ "${ACCENT:-1}" = 1 ] && TEXT=$(printf '%s' "$TEXT" | $PY $T/accent.py plus 2>/dev/null)
+  printf '%s\n' "$TEXT" | RHVoice-test -p "$V" -o "$OUT"; fi && echo "Saved: $OUT ($V)" && echo "Текст: $TEXT"

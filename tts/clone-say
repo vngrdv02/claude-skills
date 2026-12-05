@@ -1,0 +1,5 @@
+#!/bin/bash
+# [NFE=16|32] [SPEED=1.0] clone-say "текст"|- [out.wav] [ref.wav ref.txt]
+T=@T@; OUT="${2:-/home/user/clone.wav}"; if [ "$1" = "-" ] || [ -z "$1" ]; then TEXT=$(cat); else TEXT="$1"; fi
+[ -n "$3" ] || [ -f $T/refs/voice2.wav ] || { echo "Нет образца: clone-ref файл.mp3"; exit 1; }
+$T/f5/bin/python -I $T/clone_say.py "$TEXT" "$OUT" ${3:+"$3"} ${4:+"$4"} 2>&1 | grep -E "^(Текст|Saved)"

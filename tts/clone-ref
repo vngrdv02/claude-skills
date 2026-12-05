@@ -1,0 +1,2 @@
+#!/bin/bash
+T=@T@; ffmpeg -v error -y -i "$1" -ss "${2:-0}" -t "${3:-9.6}" -ar 24000 -ac 1 $T/refs/voice2.wav && echo "Образец: $T/refs/voice2.wav"
