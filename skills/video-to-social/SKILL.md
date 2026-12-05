@@ -14,7 +14,7 @@ Default to **draft** in Postiz unless the user clearly said to publish.
 
 ## 1. Download (yt-dlp)
 `yt-dlp -f "bv*[height<=1080]+ba/b" --merge-output-format mp4 -P /home/user/clips -o "%(id)s.%(ext)s" URL`
-Use the absolute path of the file. A local file skips this step. Proxy 403 → name the blocked host (see yt-dlp skill).
+Use the absolute path of the file. A local file skips this step. YouTube often fails from cloud sessions (see yt-dlp skill): then ask the user to upload the file.
 
 ## 2. Clips (AutoClip, zero-API-key mode: you pick the moments)
 1. `autoclip ingest /home/user/clips/<file>.mp4 --name <short-name>` → JSON with `project_id`, `srt_path`, transcript.

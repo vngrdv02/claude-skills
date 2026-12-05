@@ -21,8 +21,12 @@ Common commands:
 
 Notes:
 - Extractor errors: update yt-dlp with the pip command above.
-- The network is limited by the environment allowlist. A 403 from the agent proxy
-  ("no rule or network setting allows this host") means the site's host is not allowed: tell the user which host.
-- YouTube needs youtube.com, www.youtube.com, m.youtube.com, youtubei.googleapis.com, i.ytimg.com
-  and the wildcard *.googlevideo.com. Wildcards are added only in the environment settings on claude.ai.
+- `--js-runtimes node` is set in ~/.config/yt-dlp/config (YouTube needs a JS runtime).
+- YouTube from a cloud session usually fails: "HTTP Error 403" on video data or "Sign in to confirm you're not a bot".
+  Cause: YouTube binds video links to one IP, and the session's outgoing IP changes between requests; cloud IPs
+  also get the bot check. Retries and other clients do not help. Tell the user and offer: run yt-dlp on their own
+  computer (attach it via Remote Control) or upload the video file to the session, then continue (e.g. AutoClip
+  on the local file). Metadata, subtitles (`--skip-download --write-subs`) and thumbnails may still work.
+- A 403 from the agent proxy ("no rule or network setting allows this host") is different: the host is not allowed
+  by the environment's network settings; tell the user which host.
 - Download only content the user has the right to download.

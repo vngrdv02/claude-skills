@@ -39,6 +39,7 @@ rm -rf "$tmp"
 
 # --- yt-dlp from GitHub ---
 pip install -q -U "yt-dlp[default] @ git+https://github.com/yt-dlp/yt-dlp.git" || echo "yt-dlp install failed, continuing"
+mkdir -p "$HOME/.config/yt-dlp"; echo "--js-runtimes node" > "$HOME/.config/yt-dlp/config"  # YouTube JS challenges
 
 # --- TTS: Piper, RHVoice, RUAccent, F5-TTS (ESpeech) voice cloning ---
 T="${TTS_DIR:-$HOME/tts}"; B="${TTS_BIN:-/usr/local/bin}"; export HF_HUB_DISABLE_XET=1
