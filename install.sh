@@ -47,6 +47,16 @@ rm -rf "$tmp"
 pip install -q -U "yt-dlp[default] @ git+https://github.com/yt-dlp/yt-dlp.git" || echo "yt-dlp install failed, continuing"
 mkdir -p "$HOME/.config/yt-dlp"; echo "--js-runtimes node" > "$HOME/.config/yt-dlp/config"  # YouTube JS challenges
 
+# --- lisp-check: run AutoLISP in velisp (ten0s/velisp, pinned tag) + draw the result with ezdxf ---
+L="$R/tools/lisp-check"
+if [ ! -f /opt/velisp/src/main.js ] && git clone -q --depth 1 --branch 0.8.0 https://github.com/ten0s/velisp.git /opt/velisp; then
+  cp "$L/velisp-package.json" /opt/velisp/package.json; mkdir -p /opt/velisp/stub; cp -r "$L/stub-node-gtk" /opt/velisp/stub/node-gtk
+  (cd /opt/velisp && npm install -q --ignore-scripts --no-audit --no-fund >/dev/null) || echo "velisp deps failed, continuing"
+fi
+pip install -q ezdxf matplotlib || echo "ezdxf install failed, continuing"
+mkdir -p /opt/lisp-check && cp "$L/lisp_check.py" "$L/prelude.lsp" /opt/lisp-check/
+ln -sf /opt/lisp-check/lisp_check.py /usr/local/bin/lisp-check; chmod +x /opt/lisp-check/lisp_check.py
+
 # --- TTS: Piper, RHVoice, RUAccent, F5-TTS (ESpeech) voice cloning ---
 T="${TTS_DIR:-$HOME/tts}"; B="${TTS_BIN:-/usr/local/bin}"; export HF_HUB_DISABLE_XET=1
 mkdir -p "$T/voices" "$T/espeech" "$T/refs" "$B"

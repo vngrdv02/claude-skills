@@ -1,0 +1,11 @@
+{
+  "name": "velisp-lisp-check",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "antlr4": "4.10.1",
+    "commander": "9.3.0",
+    "temp": "0.9.4",
+    "node-gtk": "file:./stub/node-gtk"
+  }
+}
